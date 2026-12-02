@@ -186,13 +186,14 @@
         "package=com.epicoutdoors.memberportal;" +
         "S.browser_fallback_url=" + encodeURIComponent(GOOGLE_PLAY) + ";end";
 
-      // iPhone: a web page can't tell whether the app is installed. From the
-      // app's next iPhone build on, epictags.com is one of the app's
-      // associated domains (.well-known/apple-app-site-association), so an
-      // iPhone WITH that build opens this address in the app and never loads
-      // this page. Once that build is out, set this to true: an iPhone that
-      // still lands here has no app and goes straight to the App Store.
-      var IPHONE_STRAIGHT_TO_STORE = false;
+      // iPhone: a web page can't tell whether the app is installed. Since the
+      // app's iPhone build 1.0.7 (App Store, 2026-11-26), epictags.com is one
+      // of the app's associated domains (.well-known/apple-app-site-association),
+      // so an iPhone WITH that build opens this address in the app and never
+      // loads this page. True since 2026-12-02: an iPhone that still lands
+      // here has no app, or one older than 1.0.7, and goes straight to the
+      // App Store. False brings back the "Open the report in the app" button.
+      var IPHONE_STRAIGHT_TO_STORE = true;
 
       function el(id) { return document.getElementById(id); }
 
